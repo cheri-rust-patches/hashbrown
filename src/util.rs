@@ -33,5 +33,5 @@ pub(crate) fn unlikely(b: bool) -> bool {
 // Implement it with a transmute for now.
 #[inline(always)]
 pub(crate) fn invalid_mut<T>(addr: usize) -> *mut T {
-    unsafe { core::mem::transmute(addr) }
+    core::ptr::without_provenance_mut(addr)
 }
